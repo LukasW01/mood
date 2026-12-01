@@ -25,9 +25,9 @@ dependencies {
     implementation 'io.quarkus:quarkus-rest-jackson'
     implementation 'io.quarkus:quarkus-smallrye-jwt'
     implementation 'io.quarkus:quarkus-smallrye-jwt-build'
+    implementation 'io.quarkus:quarkus-smallrye-health'
     implementation 'io.quarkus:quarkus-smallrye-openapi'
     implementation 'io.quarkus:quarkus-container-image-docker'
-    implementation 'io.quarkus:quarkus-arc'
     implementation 'io.quarkus:quarkus-scheduler'
     implementation 'io.quarkus:quarkus-mailer'
     implementation 'io.quarkus:quarkus-hibernate-orm'
@@ -38,7 +38,6 @@ dependencies {
     implementation 'io.quarkus:quarkus-hibernate-orm-panache-kotlin'
     implementation 'io.quarkiverse.loggingsentry:quarkus-logging-sentry:4.0.0'
     implementation 'io.quarkiverse.bucket4j:quarkus-bucket4j:1.0.7'
-    implementation 'io.quarkiverse.jdbc:quarkus-jdbc-sqlite4j:0.0.8'
     testImplementation 'io.quarkus:quarkus-junit'
     testImplementation 'io.rest-assured:rest-assured'
     testImplementation 'io.quarkus:quarkus-junit-mockito'
@@ -82,15 +81,13 @@ spotless {
     }
 }
 
-subprojects {
-    tasks.withType(Test).tap {
-        configureEach {
-            def mockitoAgent = configurations.testRuntimeClasspath.find {
-                it.name.contains('mockito-core')
-            }
-            if (mockitoAgent) {
-                jvmArgs "-javaagent:${mockitoAgent.absolutePath}"
-            }
+tasks.withType(Test).tap {
+    configureEach {
+        def mockitoAgent = configurations.testRuntimeClasspath.find {
+            it.name.contains('mockito-core')
+        }
+        if (mockitoAgent) {
+            jvmArgs "-javaagent:${mockitoAgent.absolutePath}"
         }
     }
 }

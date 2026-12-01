@@ -12,6 +12,18 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:alpine
+        env:
+          POSTGRES_DB: mood
+          POSTGRES_USER: mood
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v7
       - name: Set up JDK 25
@@ -23,6 +35,11 @@ jobs:
         uses: gradle/actions/setup-gradle@v6.4.1
       - name: Test with Gradle Wrapper
         run: ./gradlew test
+        env:
+          POSTGRES_DB: mood
+          POSTGRES_USER: mood
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          POSTGRES_JDBC_URL: jdbc:postgresql://postgres:5432/mood
 
   diktat:
     runs-on: ubuntu-latest

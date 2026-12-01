@@ -17,6 +17,7 @@ RUN pnpm build
 # Stage 2: Build quarkus
 FROM quay.io/quarkus/ubi-quarkus-mandrel-builder-image:jdk-25 AS gradle
 
+USER root
 WORKDIR /app
 COPY --from=frontend /app/src ./src
 COPY . .
@@ -40,6 +41,7 @@ VOLUME ["/app/jwt"]
 EXPOSE $PORT
 USER 1001
 ENV QUARKUS_PROFILE=prod
+ENV BIND=0.0.0.0 PORT=$PORT
 
 # Run Quarkus app
 ENTRYPOINT ["/bin/sh", "-c"]

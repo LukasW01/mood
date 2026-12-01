@@ -7,14 +7,14 @@ import postcssPresetEnv from 'postcss-preset-env';
 
 esbuild.build({
     entryPoints: {
-        app: './src/main/resources/web/app/app.ts',
-        style: './src/main/resources/web/app/style.scss'
+        app: './src/main/resources/web/app.ts',
+        style: './src/main/resources/web/style.scss'
     },
     bundle: true,
     outdir: 'src/main/resources/META-INF/resources/static',
     minify: true,
     metafile: true,
-    target: ['es2020'],
+    target: ['es2025'],
     plugins: [
         sassPlugin({
             async transform(source, resolveDir) {
