@@ -10,7 +10,7 @@ class HashService {
      * @param password
      * @return hashed string
      */
-    fun hash(password: String): String = BcryptUtil.bcryptHash(password)
+    fun hash(password: String): String = BcryptUtil.bcryptHash(password.toCharArray())
 
     /**
      * Checks whether the string matches the hash
@@ -18,5 +18,5 @@ class HashService {
      * @param hash
      * @return true if hash(input) == hash, otherwise false
      */
-    fun isHashedCrypt(password: String, hash: String): Boolean = BcryptUtil.matches(password, hash)
+    fun isHashedCrypt(password: String, hash: String): Boolean = BcryptUtil.matches(password.toCharArray(), hash)
 }
