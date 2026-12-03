@@ -101,7 +101,7 @@ class SharingController {
         token: UUID,
         ctx: SecurityContext
     ) {
-        Pair(userService.findByIdUuid(ctx.userUuid()), userService.findBySharingToken(token)).let { (user, delegator) ->
+        (userService.findByIdUuid(ctx.userUuid()) to userService.findBySharingToken(token)).let { (user, delegator) ->
             sharingService.findByUserAndDelegatorExists(user.id, delegator.id)
 
             if (user.id == delegator.id) {

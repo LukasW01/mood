@@ -42,7 +42,7 @@ class EntryController {
     private lateinit var entryService: EntryService
 
     @Inject
-    private lateinit var usersService: UserService
+    private lateinit var userService: UserService
     
     @GET
     @Path("/entry")
@@ -96,14 +96,16 @@ class EntryController {
             .takeIf { it.isNotEmpty() }
             ?: throw WebApplicationMapperException("Duplicate date entries are not allowed", 422)
 
-        payload.forEach {
-            entryService.persistOne(Entry().apply {
-                mood = it.mood
-                journal = it.journal
-                date = it.date
-                color = it.color
-                user = usersService.findByIdUuid(ctx.userUuid())
-            })
+        userService.findByIdUuid(ctx.userUuid()).let { currentUser ->
+            payload.forEach { (mood, journal, date, color) ->
+                entryService.persistOne(Entry().apply {
+                    this.mood = mood
+                    this.journal = journal
+                    this.date = date
+                    this.color = color
+                    user = currentUser
+                })
+            }
         }
     }
 }

@@ -188,7 +188,7 @@ class AuthController {
     @PermitAll
     @Transactional
     fun reset(@Valid payload: RequestResetDto, context: RoutingContext) {
-        Pair(userService.findByMail(payload.mail), UUID.randomUUID()).let { (user, token) ->
+        (userService.findByMail(payload.mail) to UUID.randomUUID()).let { (user, token) ->
             userService.updateOne(user.apply { resetToken = token })
 
             mailer.send(user.mail, "Password reset | mood", Templates.reset(user.apply { resetToken = token }, context).render()).await()

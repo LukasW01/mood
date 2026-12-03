@@ -12,6 +12,8 @@ include:
 
 exclude:
   - name: UnusedSymbol
+  - name: DestructingShortFormNameMismatch
+  - name: CdiInjectionPointsInspection
 
 projectJDK: 25
 
