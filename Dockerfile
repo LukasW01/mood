@@ -3,13 +3,13 @@ FROM node:alpine AS frontend
 
 WORKDIR /app
 COPY src/main/resources/web ./src/main/resources/web
-COPY package.json pnpm-lock.yaml esbuild.config.mjs ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml  esbuild.config.mjs ./
 
 # Install pnpm globally
 RUN npm install -g pnpm
 
 # Install dependencies
-RUN pnpm i
+RUN pnpm ci
 
 # Run esbuild
 RUN pnpm build

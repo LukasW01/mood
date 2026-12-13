@@ -50,7 +50,7 @@ npm:lint:
     - npm install -g pnpm
     - pnpm config set store-dir .pnpm-store
   script:
-    - pnpm i
+    - pnpm ci
     - pnpm lint
 
 npm:build:
@@ -60,7 +60,7 @@ npm:build:
     - npm install -g pnpm
     - pnpm config set store-dir .pnpm-store
   script:
-    - pnpm i
+    - pnpm ci
     - pnpm build
 
 docker_build:
