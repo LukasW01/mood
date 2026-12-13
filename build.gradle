@@ -37,7 +37,7 @@ dependencies {
     implementation 'io.quarkus:quarkus-hibernate-validator'
     implementation 'io.quarkus:quarkus-hibernate-orm-panache-kotlin'
     implementation 'io.quarkiverse.loggingsentry:quarkus-logging-sentry:4.0.0'
-    implementation 'io.quarkiverse.bucket4j:quarkus-bucket4j:1.0.7'
+    implementation 'io.quarkiverse.bucket4j:quarkus-bucket4j:4.0.0'
     testImplementation 'io.quarkus:quarkus-junit'
     testImplementation 'io.rest-assured:rest-assured'
     testImplementation 'io.quarkus:quarkus-junit-mockito'
