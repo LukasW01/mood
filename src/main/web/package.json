@@ -5,7 +5,7 @@
     "dev": "node esbuild.config.mjs --dev",
     "build": "node esbuild.config.mjs",
     "type-check": "tsc --build",
-    "lint": "eslint src/*.ts",
+    "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
