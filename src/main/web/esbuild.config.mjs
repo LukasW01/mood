@@ -5,22 +5,32 @@ import postcss from 'postcss';
 import autoprefixer from 'autoprefixer';
 import postcssPresetEnv from 'postcss-preset-env';
 
-esbuild.build({
+const dev = process.argv.includes('--dev');
+
+const options = {
     entryPoints: {
-        app: './src/main/resources/web/app.ts',
-        style: './src/main/resources/web/style.scss'
+        app: './src/app.ts',
+        style: './src/style.scss'
     },
     bundle: true,
-    outdir: 'src/main/resources/META-INF/resources/static',
-    minify: true,
+    outdir: 'dist/static',
+    minify: !dev,
+    sourcemap: dev,
     metafile: true,
     target: ['es2025'],
     plugins: [
         sassPlugin({
-            async transform(source, resolveDir) {
+            async transform(source) {
                 const {css} = await postcss([autoprefixer, postcssPresetEnv({stage: 0})]).process(source, {from: undefined})
                 return css
             }
         }),
     ],
-}).catch(() => process.exit(1));
+};
+
+if (dev) {
+    const ctx = await esbuild.context(options);
+    await ctx.watch();
+} else {
+    await esbuild.build(options).catch(() => process.exit(1));
+}

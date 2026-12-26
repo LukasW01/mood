@@ -4,8 +4,7 @@ build/
 
 # NPM
 node_modules/
-*.js
-*.css
+dist/
 
 # Eclipse
 .project
@@ -45,14 +44,10 @@ nb-configuration.xml
 /.quarkus/cli/plugins/
 
 # JWT signing key
-*.pem
 jwt/
 
 # Kotlin
 .kotlin/
 
-# Postgres
-postgres/
-
-# SQlite
-*.sqlite
+# Quinoa
+.quinoa/

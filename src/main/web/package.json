@@ -2,8 +2,9 @@
   "name": "mood",
   "version": "1.2.0",
   "scripts": {
+    "dev": "node esbuild.config.mjs --dev",
     "build": "node esbuild.config.mjs",
-    "lint": "eslint src/main/resources/web/*.ts*"
+    "lint": "eslint src/*.ts"
   },
   "dependencies": {
     "bootstrap": "5.3.9",
@@ -13,17 +14,17 @@
   "devDependencies": {
     "@eslint/create-config": "3.3.0",
     "@eslint/js": "^10.0.1",
-    "@typescript-eslint/eslint-plugin": "^8.76.0",
-    "@typescript-eslint/parser": "^8.76.0",
-    "globals": "^17.15.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "globals": "^17.15.1",
     "autoprefixer": "^10.7.1",
     "esbuild-sass-plugin": "^3.7.0",
     "postcss": "^8.5.35",
     "postcss-preset-env": "^11.6.3",
-    "esbuild": "^0.28.2",    
+    "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript-eslint": "^8.77.0",
     "eslint-plugin-import": "^2.32.0"
   }
 }

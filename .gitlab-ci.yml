@@ -18,7 +18,7 @@ default:
     paths:
       - build
       - .gradle
-      - node_modules/
+      - src/main/web/node_modules/
       - .pnpm-store/
 
 gradle:test:
@@ -50,8 +50,8 @@ npm:lint:
     - npm install -g pnpm
     - pnpm config set store-dir .pnpm-store
   script:
-    - pnpm ci
-    - pnpm lint
+    - pnpm --dir src/main/web ci
+    - pnpm --dir src/main/web lint
 
 npm:build:
   stage: npm
@@ -60,8 +60,8 @@ npm:build:
     - npm install -g pnpm
     - pnpm config set store-dir .pnpm-store
   script:
-    - pnpm ci
-    - pnpm build
+    - pnpm --dir src/main/web ci
+    - pnpm --dir src/main/web build
 
 docker_build:
   stage: docker
