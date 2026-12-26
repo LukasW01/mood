@@ -52,6 +52,7 @@ npm:lint:
   script:
     - pnpm --dir src/main/web ci
     - pnpm --dir src/main/web lint
+    - pnpm --dir src/main/web format:check
 
 npm:build:
   stage: npm

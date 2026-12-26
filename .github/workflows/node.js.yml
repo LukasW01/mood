@@ -51,3 +51,5 @@ jobs:
         run: pnpm --dir src/main/web ci
       - name: Run Lint
         run: pnpm --dir src/main/web lint
+      - name: Check Formatting
+        run: pnpm --dir src/main/web format:check
