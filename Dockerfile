@@ -12,7 +12,7 @@ RUN ./gradlew build -Dquarkus.native.enabled=true -Dquarkus.package.jar.enabled=
 # Stage 2: Quarkus micro image
 FROM quay.io/quarkus/quarkus-micro-image:2.0
 ARG PROJECT=mood
-ARG VERSION=1.2.2
+ARG VERSION=1.2.3
 ARG PORT=8080
 
 # Copy the Quarkus runner
