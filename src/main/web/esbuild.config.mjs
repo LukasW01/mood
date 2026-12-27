@@ -14,10 +14,11 @@ const options = {
   },
   bundle: true,
   outdir: "dist/static",
-  minify: !dev,
-  sourcemap: dev,
+  minify: true,
+  sourcemap: true,
   metafile: true,
   target: ["es2025"],
+  tsconfig: "tsconfig.json",
   plugins: [
     sassPlugin({
       async transform(source) {

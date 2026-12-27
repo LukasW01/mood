@@ -1,3 +1,9 @@
 node_modules/
 .pnpm-store/
-pnpm-lock.yaml
+dist/
+web-ext-artifacts/
+
+# Etc.
+*.yml
+*.yaml
+*.md
