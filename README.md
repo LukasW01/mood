@@ -41,7 +41,6 @@ services:
     networks:
       - app
     environment:
-      - QUARKUS_PROFILE=prod
       - POSTGRES_JDBC_URL=jdbc:postgresql://db.lan:5432/mood
       - POSTGRES_USER=mood
       - POSTGRES_PASSWORD={{ postgres_pw }}
