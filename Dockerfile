@@ -2,6 +2,7 @@
 FROM quay.io/quarkus/ubi-quarkus-mandrel-builder-image:jdk-25 AS gradle
 
 USER root
+RUN microdnf install -y libatomic && microdnf clean all
 WORKDIR /app
 COPY . .
 
